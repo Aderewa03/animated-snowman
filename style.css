@@ -1,0 +1,180 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #0a0a1a;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* makes snowman sit on the ground */
+  align-items: center;
+}
+
+   
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url(snowflake.jpeg) repeat;
+    animation: snow 10s linear infinite;
+    opacity: 0.3;
+    z-index: -1;
+}
+
+@keyframes snow {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 1000px; }
+}
+
+
+
+.snowman {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin-bottom: 80px; /* small lift so it doesn’t sink into the snow */
+  animation: popIn 1s ease-in-out;
+  transition: transform 0.3s;
+}
+
+
+.snowman:hover {
+      transform: rotate(3deg);
+}
+
+.head {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle at top, #fff 80%, #e0e0e0);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+    animation: popIn 1s ease-in-out 1s both;
+    position: relative;
+    z-index: 2;
+}
+
+.eyes {
+    text-align: center;
+    margin-top: 45px;
+}
+
+.eyes span {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background: #222;
+    border-radius: 50%;
+    margin: 0 20px;
+    animation: popIn 0.5s ease-in-out 2s both;
+}
+
+.nose {
+    width: 20px;
+    height: 30px;
+    background: orange;
+    border-radius: 10px;
+    margin: 10px auto;
+    animation: popIn 0.5s ease-in-out 2.5s both;
+}
+
+.mouth {
+    width: 60px;
+    height: 6px;
+    background: #333;
+    border-radius: 50px;
+    margin: 10px auto;
+    animation: popIn 0.5s ease-in-out 3s both;
+}
+
+.scarf {
+    width: 140px;
+    height: 20px;
+    background: crimson;
+    border-radius: 10px;
+    position: relative;
+    top: -15px;
+    z-index: 1;
+    animation: wave 2s ease-in-out infinite alternate;
+}
+
+.body {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(circle at top, #fff 80%, #e0e0e0);
+    margin-top: -40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    animation: popIn 1s ease-in-out 0.5s both;
+    position: relative;
+}
+
+.body span {
+    width: 15px;
+    height: 15px;
+    background-color: #333;
+    border-radius: 50%;
+    margin: 8px;
+    animation: popIn 0.5s ease-in-out 3.5s both;
+}
+
+    
+ .hat {
+      position: absolute;    
+      top: -55px;             
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;           
+      flex-direction: column; 
+      align-items: center;    
+      z-index: 3;              
+      pointer-events: none;    
+    }
+
+.hat .top {
+    width: 120px;
+    height: 50px;
+    background: black;
+    border-radius: 8px 8px 0 0;
+}
+
+.hat .brim {
+    width: 160px;
+    height: 15px;
+    background: black;
+    border-radius: 10px;
+    margin: 0 auto;
+}
+
+.ground {
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to top, #fff, transparent);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+}
+
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    80% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes wave {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(3deg); }
+}
